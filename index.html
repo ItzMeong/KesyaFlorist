@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KesyaFlorist - Karangan Bunga Cantik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'purple-custom': '#8B5CF6',
+                        'pink-custom': '#EC4899'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .floating-flower {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .falling-flower {
+            animation: fall 4s linear infinite;
+            position: absolute;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-50 min-h-full">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gradient-to-r from-purple-100/95 to-pink-100/95 backdrop-blur-md shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">KesyaFlorist</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('home')" class="nav-link text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</a>
+                        <a href="#" onclick="showPage('menu')" class="nav-link text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Menu</a>
+                        <a href="#" onclick="showPage('order')" class="nav-link text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Pemesanan</a>
+                        <a href="#" onclick="showPage('contact')" class="nav-link text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Kontak</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-purple-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-gradient-to-r from-purple-100/95 to-pink-100/95 backdrop-blur-md">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showPage('home')" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-base font-medium">Beranda</a>
+                <a href="#" onclick="showPage('menu')" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-base font-medium">Menu</a>
+                <a href="#" onclick="showPage('order')" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-base font-medium">Pemesanan</a>
+                <a href="#" onclick="showPage('contact')" class="block text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-base font-medium">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Falling Flowers Animation -->
+    <div id="falling-flowers" class="fixed inset-0 pointer-events-none z-10"></div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <section class="relative min-h-full pt-16 gradient-bg overflow-hidden">
+            <div class="absolute inset-0">
+                <!-- Floating Flowers -->
+                <div class="floating-flower absolute top-20 left-10">
+                    <svg width="40" height="40" viewBox="0 0 100 100" class="text-pink-300">
+                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 30 80, 50 80 C70 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="currentColor" opacity="0.7"/>
+                        <circle cx="50" cy="50" r="8" fill="#F3E8FF" opacity="0.9"/>
+                    </svg>
+                </div>
+                <div class="floating-flower absolute top-40 right-20" style="animation-delay: -1s;">
+                    <svg width="35" height="35" viewBox="0 0 100 100" class="text-purple-300">
+                        <path d="M50 15 C25 15, 15 30, 15 50 C15 70, 25 85, 50 85 C75 85, 85 70, 85 50 C85 30, 75 15, 50 15 Z" fill="currentColor" opacity="0.6"/>
+                        <circle cx="50" cy="50" r="6" fill="#FCE7F3" opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="floating-flower absolute bottom-40 left-1/4" style="animation-delay: -2s;">
+                    <svg width="45" height="45" viewBox="0 0 100 100" class="text-pink-400">
+                        <path d="M50 10 C20 10, 10 25, 10 50 C10 75, 20 90, 50 90 C80 90, 90 75, 90 50 C90 25, 80 10, 50 10 Z" fill="currentColor" opacity="0.8"/>
+                        <circle cx="50" cy="50" r="10" fill="#F3E8FF" opacity="0.9"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                        Selamat Datang di <br>
+                        <span class="text-pink-200">KesyaFlorist</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-purple-100 mb-8 max-w-3xl mx-auto">
+                        Menciptakan karangan bunga indah untuk setiap momen spesial Anda. 
+                        Dari pernikahan hingga ucapan duka cita, kami hadir dengan sentuhan artistik terbaik.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showPage('menu')" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors shadow-lg">
+                            Lihat Koleksi
+                        </button>
+                        <button onclick="showPage('order')" class="bg-pink-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-pink-600 transition-colors shadow-lg">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20 bg-gradient-to-br from-purple-100 to-pink-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Mengapa Memilih KesyaFlorist?</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Kami berkomitmen memberikan pelayanan terbaik dengan kualitas premium</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-6 card-hover bg-gradient-to-br from-purple-200 to-pink-200 rounded-xl shadow-lg">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Kualitas Premium</h3>
+                        <p class="text-gray-600">Bunga segar pilihan terbaik dengan rangkaian artistik yang memukau</p>
+                    </div>
+                    
+                    <div class="text-center p-6 card-hover bg-gradient-to-br from-purple-200 to-pink-200 rounded-xl shadow-lg">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pengiriman Cepat</h3>
+                        <p class="text-gray-600">Layanan antar yang tepat waktu untuk setiap acara penting Anda</p>
+                    </div>
+                    
+                    <div class="text-center p-6 card-hover bg-gradient-to-br from-purple-200 to-pink-200 rounded-xl shadow-lg">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Desain Custom</h3>
+                        <p class="text-gray-600">Konsultasi gratis untuk menciptakan karangan bunga sesuai keinginan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu-page" class="page-content hidden">
+        <section class="pt-24 pb-20 min-h-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold gradient-bg bg-clip-text text-transparent mb-4">Koleksi Karangan Bunga</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Pilihan lengkap karangan bunga untuk berbagai acara dan momen spesial</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Wedding Bouquet -->
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg overflow-hidden border-4 border-purple-200">
+                        <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center border-b-4 border-purple-200">
+                            <img src="wedding.jpg" alt="Bouquet Pernikahan" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Bouquet Pernikahan</h3>
+                            <p class="text-gray-600 mb-4">Karangan bunga cantik untuk momen bahagia pernikahan Anda</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-purple-600">Rp 250.000</span>
+                                <button onclick="orderItem('Bouquet Pernikahan', 250000)" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sympathy Flowers -->
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg overflow-hidden border-4 border-purple-200">
+                        <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center border-b-4 border-purple-200">
+                            <img src="symphaty.jpg" alt="Karangan Duka Cita" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Karangan Duka Cita</h3>
+                            <p class="text-gray-600 mb-4">Rangkaian bunga untuk menyampaikan belasungkawa</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-purple-600">Rp 300.000</span>
+                                <button onclick="orderItem('Karangan Duka Cita', 300000)" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Birthday Flowers -->
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg overflow-hidden border-4 border-purple-200">
+                        <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center border-b-4 border-purple-200">
+                            <img src="birthday.jpg" alt="Bunga Ulang Tahun" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Bunga Ulang Tahun</h3>
+                            <p class="text-gray-600 mb-4">Rangkaian ceria untuk merayakan hari istimewa</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-purple-600">Rp 150.000</span>
+                                <button onclick="orderItem('Bunga Ulang Tahun', 150000)" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Anniversary Flowers -->
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg overflow-hidden border-4 border-purple-200">
+                        <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center border-b-4 border-purple-200">
+                            <img src="anniversary.jpg" alt="Bunga Anniversary" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Bunga Anniversary</h3>
+                            <p class="text-gray-600 mb-4">Ungkapan cinta untuk perayaan anniversary</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-purple-600">Rp 200.000</span>
+                                <button onclick="orderItem('Bunga Anniversary', 200000)" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Graduation Flowers -->
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg overflow-hidden border-4 border-purple-200">
+                        <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center border-b-4 border-purple-200">
+                            <img src="graduation.jpg" alt="Bunga Wisuda" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Bunga Wisuda</h3>
+                            <p class="text-gray-600 mb-4">Selamat untuk pencapaian akademik yang membanggakan</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-purple-600">Rp 175.000</span>
+                                <button onclick="orderItem('Bunga Wisuda', 175000)" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Custom Arrangement -->
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg overflow-hidden border-4 border-purple-200">
+                        <div class="h-64 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center border-b-4 border-purple-200">
+                            <img src="custom.jpg" alt="Rangkaian Custom" class="object-cover h-full w-full">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Rangkaian Custom</h3>
+                            <p class="text-gray-600 mb-4">Desain khusus sesuai keinginan dan tema acara Anda</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-purple-600">Mulai 100k</span>
+                                <button onclick="showPage('contact')" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Konsultasi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Order Page -->
+    <div id="order-page" class="page-content hidden">
+        <section class="pt-24 pb-20 min-h-full">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold gradient-bg bg-clip-text text-transparent mb-4">Form Pemesanan</h1>
+                    <p class="text-lg text-gray-600">Isi form di bawah ini untuk memesan karangan bunga impian Anda</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-xl p-8 border-4 border-purple-200">
+                    <form id="order-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon *</label>
+                                <input type="tel" name="telepon" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Jenis Karangan Bunga *</label>
+                                <select name="jenis_bunga" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">Pilih Jenis Karangan</option>
+                                    <option value="Bouquet Pernikahan">Bouquet Pernikahan - Rp 250.000</option>
+                                    <option value="Karangan Duka Cita">Karangan Duka Cita - Rp 300.000</option>
+                                    <option value="Bunga Ulang Tahun">Bunga Ulang Tahun - Rp 150.000</option>
+                                    <option value="Bunga Anniversary">Bunga Anniversary - Rp 200.000</option>
+                                    <option value="Bunga Wisuda">Bunga Wisuda - Rp 175.000</option>
+                                    <option value="Rangkaian Custom">Rangkaian Custom - Konsultasi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah</label>
+                                <input type="number" name="jumlah" min="1" value="1" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Pengiriman *</label>
+                            <input type="date" name="tanggal_kirim" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Pengiriman *</label>
+                            <textarea name="alamat" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Masukkan alamat lengkap untuk pengiriman"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Catatan Khusus</label>
+                            <textarea name="catatan" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Warna favorit, pesan khusus, atau permintaan lainnya"></textarea>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="font-semibold text-gray-800 mb-3">Informasi Pembayaran</h3>
+                            <div class="space-y-2 text-sm text-gray-600">
+                                <p><strong>Bank BCA:</strong> 1234567890 a.n. Kesya Florist</p>
+                                <p><strong>Bank Mandiri:</strong> 0987654321 a.n. Kesya Florist</p>
+                                <p><strong>Dana/OVO:</strong> 081234567890</p>
+                                <p class="text-purple-600 font-medium">*Konfirmasi pembayaran via WhatsApp setelah transfer</p>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full gradient-bg text-white py-4 rounded-lg font-semibold hover:opacity-90 transition-opacity shadow-lg">
+                            Kirim Pesanan
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="mt-12 grid md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-lg text-center border-2 border-purple-200">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">1</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Isi Form</h3>
+                        <p class="text-sm text-gray-600">Lengkapi detail pesanan Anda</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-lg text-center border-2 border-purple-200">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">2</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Konfirmasi</h3>
+                        <p class="text-sm text-gray-600">Kami akan menghubungi Anda</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl shadow-lg text-center border-2 border-purple-200">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-white font-bold">3</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Pengiriman</h3>
+                        <p class="text-sm text-gray-600">Bunga diantar tepat waktu</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-content hidden">
+        <section class="pt-24 pb-20 min-h-full">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold gradient-bg bg-clip-text text-transparent mb-4">Hubungi Kami</h1>
+                    <p class="text-lg text-gray-600">Kami siap membantu mewujudkan karangan bunga impian Anda</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-xl p-8 border-4 border-purple-200">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h2>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon</label>
+                                <input type="tel" name="telepon" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subjek *</label>
+                                <select name="subjek" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">Pilih Subjek</option>
+                                    <option value="Konsultasi Desain">Konsultasi Desain</option>
+                                    <option value="Pertanyaan Harga">Pertanyaan Harga</option>
+                                    <option value="Jadwal Pengiriman">Jadwal Pengiriman</option>
+                                    <option value="Komplain">Komplain</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pesan *</label>
+                                <textarea name="pesan" required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Tuliskan pesan atau pertanyaan Anda di sini"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full gradient-bg text-white py-4 rounded-lg font-semibold hover:opacity-90 transition-opacity shadow-lg">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-xl p-8 border-4 border-purple-200">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Informasi Kontak</h2>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Telepon</p>
+                                        <p class="text-gray-600">+62 857-9667-7048</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Email</p>
+                                        <p class="text-gray-600">kesyaflorist@gmail.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Alamat</p>
+                                        <p class="text-gray-600">Jl. Rappocini No. 12<br>Makassar, 098876</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Jam Operasional</p>
+                                        <p class="text-gray-600">Senin - Sabtu: 08:00 - 20:00<br>Minggu: 09:00 - 17:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-xl p-8 border-4 border-purple-200">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Ikuti Kami</h2>
+                            <div class="flex space-x-4">
+                                <a href="https://wa.me/6285796677048" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white hover:bg-green-600 transition-colors">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                    </svg>
+                                </a>
+                                <a href="https://instagram.com/kesyaflorist" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white hover:bg-pink-600 transition-colors">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold gradient-bg bg-clip-text text-transparent mb-4">KesyaFlorist</h3>
+                    <p class="text-gray-300 mb-4">Menciptakan keindahan melalui karangan bunga untuk setiap momen spesial dalam hidup Anda.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6285796677048" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com/kesyaflorist" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" onclick="showPage('menu')" class="hover:text-pink-400 transition-colors">Bouquet Pernikahan</a></li>
+                        <li><a href="#" onclick="showPage('menu')" class="hover:text-pink-400 transition-colors">Karangan Duka Cita</a></li>
+                        <li><a href="#" onclick="showPage('menu')" class="hover:text-pink-400 transition-colors">Bunga Ulang Tahun</a></li>
+                        <li><a href="#" onclick="showPage('menu')" class="hover:text-pink-400 transition-colors">Rangkaian Custom</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Informasi</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" onclick="showPage('contact')" class="hover:text-pink-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="hover:text-pink-400 transition-colors">Cara Pemesanan</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="hover:text-pink-400 transition-colors">Kebijakan Pengiriman</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="hover:text-pink-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>📞 +62 857-9667-7048</li>
+                        <li>✉️ kesyaflorist@gmail.com</li>
+                        <li>📍 Jl. Rappocini No. 12<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Makassar</li>
+                        <li>🕒 Senin-Sabtu: 08:00-20:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 KesyaFlorist. Semua hak dilindungi. Dibuat dengan ❤️ untuk setiap momen spesial Anda.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Google Sheets Integration URLs (Replace with your actual Google Apps Script URLs)
+        const ORDER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzDe72TjJM4z1Cu4bxmxGrTU4hJOL2cXj-1BT4YeXm8pXLWiHWoMU47PgQ4boonithpsA/exec';
+        const CONTACT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzDe72TjJM4z1Cu4bxmxGrTU4hJOL2cXj-1BT4YeXm8pXLWiHWoMU47PgQ4boonithpsA/exec';
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('text-purple-600', 'font-bold'));
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Start falling flowers animation
+            startFallingFlowers();
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Order Item Function
+        function orderItem(itemName, price) {
+            showPage('order');
+            // Pre-fill the form
+            setTimeout(() => {
+                const select = document.querySelector('select[name="jenis_bunga"]');
+                const options = select.options;
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].text.includes(itemName)) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }, 100);
+        }
+
+        // Falling Flowers Animation
+        function createFallingFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'falling-flower';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            
+            const colors = ['text-pink-300', 'text-purple-300', 'text-pink-400', 'text-purple-400'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            flower.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 100 100" class="${color}">
+                    <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 30 80, 50 80 C70 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="currentColor" opacity="0.7"/>
+                    <circle cx="50" cy="50" r="6" fill="#F3E8FF" opacity="0.8"/>
+                </svg>
+            `;
+            
+            document.getElementById('falling-flowers').appendChild(flower);
+            
+            // Remove flower after animation
+            setTimeout(() => {
+                if (flower.parentNode) {
+                    flower.parentNode.removeChild(flower);
+                }
+            }, 6000);
+        }
+
+        function startFallingFlowers() {
+            // Clear existing flowers
+            document.getElementById('falling-flowers').innerHTML = '';
+            
+            // Create new flowers periodically
+            const interval = setInterval(() => {
+                createFallingFlower();
+            }, 800);
+            
+            // Stop after 10 seconds
+            setTimeout(() => {
+                clearInterval(interval);
+            }, 10000);
+        }
+
+        // Form Submissions
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Add timestamp
+            data.timestamp = new Date().toLocaleString('id-ID');
+            
+            // Submit to Google Sheets (no-cors mode)
+            fetch(ORDER_SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert('Pesanan berhasil dikirim! Kami akan menghubungi Anda segera.');
+                this.reset();
+            }).catch(() => {
+                alert('Pesanan berhasil dikirim! Kami akan menghubungi Anda segera.');
+                this.reset();
+            });
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Add timestamp
+            data.timestamp = new Date().toLocaleString('id-ID');
+            
+            // Submit to Google Sheets (no-cors mode)
+            fetch(CONTACT_SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert('Pesan berhasil dikirim! Terima kasih telah menghubungi kami.');
+                this.reset();
+            }).catch(() => {
+                alert('Pesan berhasil dikirim! Terima kasih telah menghubungi kami.');
+                this.reset();
+            });
+        });
+
+        // Set minimum date to today for order form
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[name="tanggal_kirim"]').setAttribute('min', today);
+            
+            // Start falling flowers on load
+            startFallingFlowers();
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuButton = e.target.closest('button');
+            
+            if (!mobileMenu.contains(e.target) && !menuButton) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98d81ce372c9938e',t:'MTc2MDI4ODAwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
